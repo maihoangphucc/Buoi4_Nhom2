@@ -1,0 +1,79 @@
+09:04:41 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/it.d" -MT"Core/Src/it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/it.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/msp.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/msp.d" -MT"Core/Src/msp.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/msp.o"
+arm-none-eabi-gcc -o "TEST_HAL.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\ST\Day4_Nhom2\TEST_HAL\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TEST_HAL.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TEST_HAL.elf
+ 
+arm-none-eabi-size  TEST_HAL.elf 
+arm-none-eabi-objdump -h -S TEST_HAL.elf  > "TEST_HAL.list"
+   text	   data	    bss	    dec	    hex	filename
+   5736	     16	   1640	   7392	   1ce0	TEST_HAL.elf
+Finished building: default.size.stdout
+ 
+Finished building: TEST_HAL.list
+ 
+09:05:55 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "TEST_HAL.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\ST\Day4_Nhom2\TEST_HAL\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TEST_HAL.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TEST_HAL.elf
+ 
+arm-none-eabi-size  TEST_HAL.elf 
+arm-none-eabi-objdump -h -S TEST_HAL.elf  > "TEST_HAL.list"
+   text	   data	    bss	    dec	    hex	filename
+   5740	     16	   1640	   7396	   1ce4	TEST_HAL.elf
+Finished building: default.size.stdout
+ 
+Finished building: TEST_HAL.list
+ 
+09:07:08 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "TEST_HAL.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\ST\Day4_Nhom2\TEST_HAL\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TEST_HAL.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TEST_HAL.elf
+ 
+arm-none-eabi-size  TEST_HAL.elf 
+arm-none-eabi-objdump -h -S TEST_HAL.elf  > "TEST_HAL.list"
+   text	   data	    bss	    dec	    hex	filename
+   5748	     16	   1640	   7404	   1cec	TEST_HAL.elf
+Finished building: default.size.stdout
+ 
+Finished building: TEST_HAL.list
+ 
+09:07:58 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "TEST_HAL.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\ST\Day4_Nhom2\TEST_HAL\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TEST_HAL.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TEST_HAL.elf
+ 
+arm-none-eabi-size  TEST_HAL.elf 
+arm-none-eabi-objdump -h -S TEST_HAL.elf  > "TEST_HAL.list"
+   text	   data	    bss	    dec	    hex	filename
+   5736	     16	   1640	   7392	   1ce0	TEST_HAL.elf
+Finished building: default.size.stdout
+ 
+Finished building: TEST_HAL.list
+ 
+09:31:52 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F401xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "TEST_HAL.elf" @"objects.list"   -mcpu=cortex-m4 -T"D:\ST\Day4_Nhom2\TEST_HAL\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="TEST_HAL.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: TEST_HAL.elf
+ 
+arm-none-eabi-size  TEST_HAL.elf 
+arm-none-eabi-objdump -h -S TEST_HAL.elf  > "TEST_HAL.list"
+   text	   data	    bss	    dec	    hex	filename
+   5712	     16	   1640	   7368	   1cc8	TEST_HAL.elf
+Finished building: default.size.stdout
+ 
+Finished building: TEST_HAL.list
+ 
+09:32:17 **** Incremental Build of configuration Debug for project TEST_HAL ****
+make -j12 all 
+arm-none-eabi-size  TEST_HAL.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5712	     16	   1640	   7368	   1cc8	TEST_HAL.elf
+Finished building: default.size.stdout
+ 

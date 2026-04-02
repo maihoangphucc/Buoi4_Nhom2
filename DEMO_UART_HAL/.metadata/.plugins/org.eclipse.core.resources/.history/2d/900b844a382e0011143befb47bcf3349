@@ -1,0 +1,18 @@
+#include "stm32f4xx_hal.h"
+
+/**
+ * @brief  SysTick Interrupt Handler
+ * @note   SysTick timer được HAL_Init() cấu hình để phát ngắt mỗi 1ms
+ *         Handler này phải được đặt ở đây để HAL hoạt động đúng
+ *
+ *         HAL_IncTick():        tăng biến đếm tick nội bộ của HAL (uwTick++)
+ *         HAL_SYSTICK_IRQHandler(): xử lý callback SysTick nếu có đăng ký
+ *
+ *         Nếu không có hàm này, HAL_Delay() và HAL_MAX_DELAY sẽ không hoạt động
+ *         vì HAL dùng tick để đếm timeout
+ */
+void SysTick_Handler(void)
+{
+    HAL_IncTick();
+    HAL_SYSTICK_IRQHandler();
+}

@@ -1,0 +1,108 @@
+#include "stm32f4xx_hal.h"
+#include "main.h"
+#include "string.h"
+
+/* Khai báo prototype hàm */
+void SystemClockConfig(void);
+void UART2_Init(void);
+void Error_handler(void);
+
+/* Handle cho ngoại vi UART2 - dùng xuyên suốt project */
+UART_HandleTypeDef huart2;
+
+/* Chuỗi dữ liệu sẽ gửi qua UART */
+char *user_data = "The application is running\r\n";
+
+int main(void)
+{
+
+    HAL_Init();
+
+    /* Bước 2: Cấu hình System Clock
+     * Thiết lập nguồn xung nhịp cho CPU và các bus ngoại vi
+     */
+    SystemClockConfig();
+
+    /* Bước 3: Khởi tạo ngoại vi UART2 ở mức cao (High-level init)
+     * Gán thông số cấu hình và gọi HAL_UART_Init()
+     */
+    UART2_Init();
+
+    /* Tính độ dài chuỗi cần gửi */
+    uint16_t len_of_data = strlen(user_data);
+
+    /* Gửi dữ liệu qua UART2 theo chế độ polling (blocking)
+     * Tham số:
+     *   &huart2        - con trỏ tới handle UART2
+     *   (uint8_t*)     - ép kiểu sang uint8_t*
+     *   user_data      - buffer chứa dữ liệu
+     *   len_of_data    - số byte cần gửi
+     *   HAL_MAX_DELAY  - timeout vô hạn (chờ đến khi gửi xong)
+     */
+    if (HAL_UART_Transmit(&huart2, (uint8_t*) user_data, len_of_data, HAL_MAX_DELAY) != HAL_OK)
+    {
+        /* Nếu gửi thất bại → nhảy vào vòng lặp lỗi */
+        Error_handler();
+    }
+
+    /* Vòng lặp chính - chương trình ở đây sau khi gửi xong */
+    while (1)
+    {
+    }
+
+    return 0;
+}
+
+/**
+ * @brief  Cấu hình System Clock
+ * @note   Hàm này không nằm trong lớp Device HAL,
+ *         phải tự implement tùy theo board/yêu cầu tốc độ
+ */
+void SystemClockConfig(void)
+{
+    /* Để trống - dùng clock mặc định HSI 16MHz
+     * Nếu cần cấu hình PLL để đạt 84MHz, thêm code tại đây
+     */
+}
+
+/**
+ * @brief  Khởi tạo ngoại vi UART2 ở mức cao (High-level peripheral init)
+ * @note   Hàm này gán địa chỉ base của ngoại vi vào Instance,
+ *         cấu hình các thông số giao tiếp, rồi gọi HAL_UART_Init()
+ *         HAL_UART_Init() sẽ tự động gọi lại HAL_UART_MspInit() trong msp.c
+ */
+void UART2_Init(void)
+{
+    /* Bước 1: Gán Instance - liên kết handle với ngoại vi USART2
+     * USART2 là macro trỏ tới địa chỉ base của USART2 trong stm32f401xe.h
+     */
+    huart2.Instance = USART2;
+
+    /* Bước 2: Cấu hình các thông số giao tiếp theo yêu cầu đề bài */
+    huart2.Init.BaudRate   = 115200;              /* Tốc độ baud 115200 bps  */
+    huart2.Init.WordLength = UART_WORDLENGTH_8B;  /* 8 bit dữ liệu           */
+    huart2.Init.StopBits   = UART_STOPBITS_1;     /* 1 bit dừng              */
+    huart2.Init.Parity     = UART_PARITY_NONE;    /* Không kiểm tra parity   */
+    huart2.Init.HwFlowCtl  = UART_HWCONTROL_NONE; /* Không dùng flow control */
+    huart2.Init.Mode       = UART_MODE_TX_RX;     /* Cho phép cả TX và RX    */
+
+    /* Bước 3: Gọi HAL init API để bật và khởi động UART2
+     * Bên trong hàm này, HAL sẽ tự gọi HAL_UART_MspInit() để
+     * thực hiện các khởi tạo mức thấp (clock, GPIO, NVIC)
+     */
+    if (HAL_UART_Init(&huart2) != HAL_OK)
+    {
+        Error_handler();
+    }
+}
+
+/**
+ * @brief  Hàm xử lý lỗi - chương trình treo tại đây khi có lỗi nghiêm trọng
+ */
+void Error_handler(void)
+{
+    while (1)
+    {
+        /* Có thể thêm code nháy LED báo lỗi ở đây */
+    }
+}
